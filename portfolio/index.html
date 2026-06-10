@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Alina Nawaz | Neural AI Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #05050A; font-family: 'Inter', sans-serif; color: #E5E9F0; overflow-x: hidden; position: relative; }
+        #network-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
+        .container { position: relative; z-index: 2; max-width: 1400px; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+        .glass-card { background: rgba(10, 8, 25, 0.65); backdrop-filter: blur(14px); border-radius: 2rem; border: 1px solid rgba(139, 92, 246, 0.4); box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.5); transition: all 0.3s ease; }
+        .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; padding: 2rem 2.2rem; margin-bottom: 2rem; }
+        .profile-pic { width: 170px; height: 170px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 3px solid #A855F7; box-shadow: 0 0 35px rgba(168, 85, 247, 0.5); background: #1a1a2e; }
+        .hero-content h1 { font-size: 2.9rem; font-weight: 800; background: linear-gradient(135deg, #FFFFFF, #C084FC, #06B6D4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .tagline { font-size: 1rem; font-weight: 400; color: #A5B4FC; margin: 0.6rem 0 1rem; border-left: 3px solid #06B6D4; padding-left: 1rem; }
+        .badge-container { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1rem 0; }
+        .badge { background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(139, 92, 246, 0.5); border-radius: 60px; padding: 0.3rem 1.2rem; font-size: 0.75rem; font-weight: 500; }
+        .contact-email { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(0, 0, 0, 0.55); padding: 0.6rem 1.4rem; border-radius: 60px; color: #C084FC; text-decoration: none; font-size: 0.85rem; transition: 0.2s; margin-top: 0.6rem; }
+        .contact-email:hover { background: rgba(139, 92, 246, 0.2); color: white; }
+        .section-title { font-size: 1.7rem; font-weight: 700; margin: 2.8rem 0 1.5rem 0; display: flex; align-items: center; gap: 0.8rem; border-left: 5px solid #A855F7; padding-left: 1rem; }
+        .skills-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .skill-category { background: rgba(8, 6, 20, 0.7); border-radius: 1.5rem; padding: 1.3rem; border: 1px solid rgba(139, 92, 246, 0.3); }
+        .skill-category h3 { color: #C084FC; font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .skill-tag { background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 30px; padding: 0.4rem 1.1rem; font-size: 0.75rem; transition: all 0.2s; cursor: default; }
+        .skill-tag:hover { transform: scale(1.05); background: #8b5cf6; border-color: #8b5cf6; color: white; }
+        .exp-card { background: rgba(15, 12, 35, 0.6); border-radius: 1rem; padding: 1.2rem; margin-bottom: 1rem; border-left: 4px solid #06B6D4; }
+        .exp-title { font-weight: 700; font-size: 1rem; color: #E0E7FF; }
+        .exp-meta { font-size: 0.7rem; color: #A855F7; margin: 0.3rem 0; }
+        .project-card { background: rgba(12, 10, 28, 0.75); border-radius: 1.8rem; margin-bottom: 2rem; overflow: hidden; border: 1px solid rgba(139, 92, 246, 0.35); }
+        .project-flex { display: flex; flex-wrap: wrap; }
+        .project-carousel { flex: 1.2; min-width: 280px; background: #06060c; padding: 1.2rem; }
+        .swiper { width: 100%; height: 320px; border-radius: 1rem; }
+        .swiper-slide { display: flex; align-items: center; justify-content: center; }
+        .swiper-slide img { width: 100%; height: 100%; object-fit: contain; border-radius: 0.8rem; background: #0a0a14; }
+        .swiper-button-next, .swiper-button-prev { color: #A855F7 !important; }
+        .project-info-side { flex: 1; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .project-name { font-size: 1.35rem; font-weight: 700; color: #C084FC; margin-bottom: 0.8rem; }
+        .project-desc { font-size: 0.85rem; line-height: 1.5; color: #CBD5E1; max-height: 250px; overflow-y: auto; padding-right: 0.5rem; }
+        .mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; margin: 1rem 0; }
+        .mini-card { background: rgba(15, 12, 35, 0.55); border-radius: 1rem; padding: 1rem; border: 1px solid #2d2a4a; }
+        .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+        .cert-card { background: rgba(15, 12, 35, 0.6); border-radius: 1rem; padding: 0.8rem 1rem; display: flex; align-items: center; gap: 1rem; cursor: pointer; transition: all 0.2s; border: 1px solid rgba(139, 92, 246, 0.3); }
+        .cert-card:hover { background: #2d1b69; transform: translateX(6px); }
+        .cert-icon { width: 45px; height: 45px; background: #1a1635; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #A855F7; }
+        .cert-info { flex: 1; }
+        .cert-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.2rem; }
+        .cert-issuer { font-size: 0.65rem; color: #A855F7; }
+        .cert-view { font-size: 0.6rem; color: #06B6D4; margin-top: 0.2rem; }
+        
+        /* Industrial Training Section */
+        .industrial-card { background: rgba(192, 132, 252, 0.08); border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 1.2rem; padding: 1.2rem; display: flex; align-items: center; gap: 1rem; cursor: pointer; transition: all 0.2s; margin-bottom: 1rem; }
+        .industrial-card:hover { background: rgba(192, 132, 252, 0.15); border-color: rgba(192, 132, 252, 0.5); transform: translateX(5px); }
+        .industrial-icon { width: 55px; height: 55px; background: #1a1635; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #A855F7; }
+        .industrial-info { flex: 1; }
+        .industrial-title { font-size: 1rem; font-weight: 700; color: #C084FC; margin-bottom: 0.2rem; }
+        .industrial-sub { font-size: 0.7rem; color: #A5B4FC; margin-bottom: 0.3rem; }
+        .industrial-hours { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.3rem; }
+        .hours-badge { background: rgba(6, 182, 212, 0.15); border-radius: 20px; padding: 0.2rem 0.6rem; font-size: 0.65rem; color: #06B6D4; }
+        
+        /* Contact Section */
+        .contact-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; padding: 1.5rem; }
+        .contact-info h3 { color: #C084FC; font-size: 1.3rem; margin-bottom: 0.8rem; }
+        .contact-info p { color: #A5B4FC; font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.2rem; }
+        .contact-detail { display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(139, 92, 246, 0.2); }
+        .contact-detail i { width: 25px; color: #A855F7; }
+        .contact-form { display: flex; flex-direction: column; gap: 0.8rem; }
+        .form-group input, .form-group textarea { width: 100%; padding: 0.8rem; background: rgba(15, 12, 35, 0.6); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 0.8rem; color: white; font-family: 'Inter', sans-serif; font-size: 0.85rem; transition: all 0.2s; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #A855F7; background: rgba(15, 12, 35, 0.8); }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+        .submit-btn { background: linear-gradient(135deg, #A855F7, #7c3aed); border: none; padding: 0.8rem; border-radius: 0.8rem; color: white; font-weight: 600; cursor: pointer; transition: all 0.2s; font-size: 0.85rem; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(168, 85, 247, 0.3); }
+        .form-message { font-size: 0.7rem; margin-top: 0.3rem; }
+        
+        .hobbies-flex { display: flex; flex-wrap: wrap; gap: 0.8rem; padding: 0.5rem 0; }
+        .hobby-item { background: rgba(139, 92, 246, 0.15); border-radius: 40px; padding: 0.4rem 1.2rem; font-size: 0.8rem; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.95); z-index: 10000; align-items: center; justify-content: center; cursor: pointer; }
+        .modal.open { display: flex; }
+        .modal img { max-width: 85vw; max-height: 85vh; border-radius: 12px; box-shadow: 0 0 40px rgba(139, 92, 246, 0.3); }
+        .modal-close { position: fixed; top: 1.5rem; right: 2rem; font-family: monospace; font-size: 0.8rem; color: #5A7090; cursor: pointer; letter-spacing: 2px; }
+        .modal-close:hover { color: #A855F7; }
+        footer { text-align: center; margin-top: 3rem; padding: 1.5rem; border-top: 1px solid rgba(139, 92, 246, 0.2); font-size: 0.75rem; }
+        @media (max-width: 800px) {
+            .container { padding: 1rem; }
+            .hero { flex-direction: column; text-align: center; }
+            .skills-wrapper { grid-template-columns: 1fr; }
+            .project-flex { flex-direction: column; }
+            .swiper { height: 260px; }
+            .certs-grid { grid-template-columns: 1fr; }
+            .contact-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="network-canvas"></canvas>
+
+<div id="imageModal" class="modal" onclick="closeModal()">
+    <span class="modal-close" onclick="closeModal()">✕ CLOSE</span>
+    <img id="modalImage" src="" alt="Certificate">
+</div>
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="glass-card hero">
+        <img class="profile-pic" id="profileImg" src="mypic.png" alt="Alina Nawaz" onerror="this.src='https://placehold.co/170x170/1e1a3a/A855F7?text=Alina'">
+        <div class="hero-content">
+            <h1>Alina Nawaz</h1>
+            <div class="tagline">AI/ML Engineer</div>
+            <div class="badge-container">
+                <span class="badge"><i class="fas fa-brain"></i> Deep Learning</span>
+                <span class="badge"><i class="fas fa-eye"></i> Computer Vision</span>
+                <span class="badge"><i class="fas fa-robot"></i> NLP</span>
+            </div>
+            <a href="mailto:alinanawaz305@gmail.com" class="contact-email"><i class="fas fa-envelope"></i> alinanawaz305@gmail.com</a>
+        </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+    <div class="glass-card" style="padding: 1.3rem 2rem;">
+        <p style="font-weight: 700;">Bachelor in Artificial Intelligence</p>
+        <p style="color: #A5B4FC; font-size: 0.85rem;">Pak Austria Fachhochschule Institute of Applied Sciences & Technology, Haripur | Graduated 2026</p>
+        <div class="skill-tags" style="justify-content: flex-start; margin-top: 0.8rem;">
+            <span class="skill-tag">OOP (C++)</span><span class="skill-tag">Python</span><span class="skill-tag">Data Structures</span>
+            <span class="skill-tag">Neural Networks</span><span class="skill-tag">Machine Learning</span><span class="skill-tag">Deep Learning</span>
+            <span class="skill-tag">Digital Image Processing</span><span class="skill-tag">NLP</span><span class="skill-tag">Computer Vision</span>
+        </div>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="section-title"><i class="fas fa-chart-line"></i> Tools & Technologies</div>
+    <div class="skills-wrapper">
+        <div class="skill-category">
+            <h3><i class="fas fa-microchip"></i> Frameworks & Libraries</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">TensorFlow</span><span class="skill-tag">Keras</span><span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">OpenCV</span><span class="skill-tag">Scikit-learn</span><span class="skill-tag">FastAPI</span>
+                <span class="skill-tag">Flask</span><span class="skill-tag">LangChain</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-brain"></i> Deep Learning Architectures</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">CNN</span><span class="skill-tag">RNN</span><span class="skill-tag">LSTM</span>
+                <span class="skill-tag">YOLO</span><span class="skill-tag">Transformers</span><span class="skill-tag">GANs</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-cloud"></i> Platforms & Tools</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">Google Colab</span><span class="skill-tag">Jupyter Notebook</span><span class="skill-tag">Kaggle</span>
+                <span class="skill-tag">Git/GitHub</span><span class="skill-tag">MS Azure</span><span class="skill-tag">Zemax</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-code"></i> Programming & Others</h3>
+            <div class="skill-tags">
+                <span class="skill-tag">Python</span><span class="skill-tag">C++</span><span class="skill-tag">SQL</span>
+                <span class="skill-tag">Figma</span><span class="skill-tag">Arduino</span><span class="skill-tag">REST APIs</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section-title"><i class="fas fa-briefcase"></i> Experience</div>
+    <div class="exp-card"><div class="exp-title">Teaching Assistant – AI Department</div><div class="exp-meta">PAF-IAST | Present</div><div style="font-size:0.8rem;">Evaluated quizzes, assignments, result handling, lab coordination.</div></div>
+    <div class="exp-card"><div class="exp-title">Intern – Optical & Targeting Systems</div><div class="exp-meta">NDC Islamabad | 2025</div><div style="font-size:0.8rem;">Optical simulations and telescope design using Zemax.</div></div>
+    <div class="exp-card"><div class="exp-title">Intern – Precision Targeting</div><div class="exp-meta">NRTC | 2023</div><div style="font-size:0.8rem;">Military-grade coordinate systems and precision targeting calculations.</div></div>
+
+    <!-- Projects Section -->
+    <div class="section-title"><i class="fas fa-project-diagram"></i> Flagship Projects</div>
+    <div id="projectsContainer"></div>
+
+    <!-- Mini Projects -->
+    <div class="section-title"><i class="fas fa-microchip"></i> Mini Projects</div>
+    <div class="mini-grid">
+        <div class="mini-card"><i class="fas fa-fist-raised" style="color:#A855F7;"></i> <strong>Women Harassment Detection</strong><br>Gesture-based OpenCV alerts.</div>
+        <div class="mini-card"><i class="fas fa-image" style="color:#A855F7;"></i> <strong>Image Processing Web App</strong><br>Flask + OpenCV dilation, erosion.</div>
+        <div class="mini-card"><i class="fas fa-university" style="color:#A855F7;"></i> <strong>URAAN Portal</strong><br>C++ academic showcase.</div>
+        <div class="mini-card"><i class="fas fa-language" style="color:#A855F7;"></i> <strong>Image Captioning</strong><br>CNN-LSTM research.</div>
+    </div>
+
+    <!-- Certificates Section (without Industrial Training) -->
+    <div class="section-title"><i class="fas fa-certificate"></i> Certifications</div>
+    <div id="certsGrid" class="certs-grid"></div>
+
+    <!-- Industrial Training Section (Separate) -->
+    <div class="section-title"><i class="fas fa-industry"></i> Industrial Training</div>
+    <div class="industrial-card" onclick="openModal('Certificates/Industrial Training .png')">
+        <div class="industrial-icon"><i class="fas fa-clock"></i></div>
+        <div class="industrial-info">
+            <div class="industrial-title">Training Hours Certificate</div>
+            <div class="industrial-sub">Official proof of industrial training hours</div>
+            <div class="industrial-hours">
+                <span class="hours-badge"><i class="fas fa-building"></i> NRTC · 200 Hrs</span>
+                <span class="hours-badge"><i class="fas fa-building"></i> NovaBytes · 360 Hrs</span>
+                <span class="hours-badge"><i class="fas fa-building"></i> NDC · 320 Hrs</span>
+                <span class="hours-badge"><i class="fas fa-chart-line"></i> Total: 880 Hrs</span>
+            </div>
+        </div>
+        <i class="fas fa-chevron-right" style="color: #A855F7;"></i>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="section-title"><i class="fas fa-envelope"></i> Get In Touch</div>
+    <div class="glass-card contact-section">
+        <div class="contact-info">
+            <h3>Let's Connect</h3>
+            <p>Have a project in mind or want to collaborate? I'm always open to discussing AI/ML opportunities, research collaborations, or just having a meaningful conversation about technology.</p>
+            <div class="contact-detail"><i class="fas fa-envelope"></i> <span>alinanawaz305@gmail.com</span></div>
+            <div class="contact-detail"><i class="fab fa-github"></i> <span>github.com/alyna737</span></div>
+            <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> <span>Haripur, Pakistan</span></div>
+        </div>
+        <form class="contact-form" id="contactForm">
+            <div class="form-group"><input type="text" id="userName" placeholder="Your Name" required></div>
+            <div class="form-group"><input type="email" id="userEmail" placeholder="Your Email" required></div>
+            <div class="form-group"><textarea id="userMessage" placeholder="Your Message..." required></textarea></div>
+            <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+            <div id="formStatus" class="form-message"></div>
+        </form>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="section-title"><i class="fas fa-heart"></i> Beyond Code</div>
+    <div class="glass-card" style="padding:1.2rem 1.8rem;">
+        <div class="hobbies-flex">
+            <span class="hobby-item"><i class="fas fa-camera"></i> Photography</span>
+            <span class="hobby-item"><i class="fab fa-instagram"></i> Instagram Pages</span>
+            <span class="hobby-item"><i class="fas fa-book"></i> Writing & Journaling</span>
+            <span class="hobby-item"><i class="fas fa-pen-fancy"></i> Reading</span>
+            <span class="hobby-item"><i class="fas fa-video"></i> Videography</span>
+        </div>
+    </div>
+    
+    <footer><i class="fas fa-microchip" style="color:#A855F7;"></i> Alina Nawaz — Neural Core • AI/ML Portfolio</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // Neural Network Background
+    const canvasBg = document.getElementById('network-canvas');
+    const ctxBg = canvasBg.getContext('2d');
+    let w, h, netNodes = [];
+    function resizeBg() { w = window.innerWidth; h = window.innerHeight; canvasBg.width = w; canvasBg.height = h; }
+    function initNet() {
+        netNodes = [];
+        for(let i=0;i<75;i++) {
+            netNodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random()-0.5)*0.35, vy: (Math.random()-0.5)*0.35, r: 2+Math.random()*2.5 });
+        }
+    }
+    function drawNetBackground() {
+        if(!ctxBg) return;
+        ctxBg.clearRect(0,0,w,h);
+        ctxBg.fillStyle = "#05050A";
+        ctxBg.fillRect(0,0,w,h);
+        for(let i=0;i<netNodes.length;i++) {
+            for(let j=i+1;j<netNodes.length;j++) {
+                const dx = netNodes[i].x - netNodes[j].x;
+                const dy = netNodes[i].y - netNodes[j].y;
+                const dist = Math.hypot(dx,dy);
+                if(dist < 150) {
+                    ctxBg.beginPath();
+                    ctxBg.moveTo(netNodes[i].x, netNodes[i].y);
+                    ctxBg.lineTo(netNodes[j].x, netNodes[j].y);
+                    ctxBg.strokeStyle = `rgba(139, 92, 246, ${0.22 * (1 - dist/150)})`;
+                    ctxBg.lineWidth = 0.8;
+                    ctxBg.stroke();
+                }
+            }
+        }
+        for(let n of netNodes) {
+            ctxBg.beginPath();
+            ctxBg.arc(n.x, n.y, n.r, 0, Math.PI*2);
+            ctxBg.fillStyle = `rgba(168, 85, 247, 0.65)`;
+            ctxBg.fill();
+            n.x += n.vx; n.y += n.vy;
+            if(n.x<0) n.x = w; if(n.x>w) n.x=0; if(n.y<0) n.y=h; if(n.y>h) n.y=0;
+        }
+        requestAnimationFrame(drawNetBackground);
+    }
+    window.addEventListener('resize', () => { resizeBg(); initNet(); });
+    resizeBg(); initNet(); drawNetBackground();
+
+    // Modal functions
+    function openModal(imageSrc) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        modalImg.src = imageSrc;
+        modal.classList.add('open');
+    }
+    function closeModal() {
+        document.getElementById('imageModal').classList.remove('open');
+    }
+    window.openModal = openModal;
+    window.closeModal = closeModal;
+
+    // PROJECTS
+    const projectsMeta = [
+        { id: 0, folder: 'FYP', images: ['1.png', '2.png', '3.png', '4.png', '5.png'], descFile: 'Description.txt', name: '🚗 Driver Behaviour Analysis System (FYP)', fallback: 'Real-time driver monitoring using YOLOv8 and CNN+LSTM for distraction and fatigue detection. Processes 15,000+ frames with <50ms latency.' },
+        { id: 1, folder: 'AI chatbot to learn python', images: ['D1.png', 'd2.png', 'D3.png', 'D4.png'], descFile: 'Chatbot discription.txt', name: '📘 AI Chatbot – Python Learning Assistant', fallback: 'Rule-based chatbot teaching Python using JSON knowledge base with self-learning capabilities.' },
+        { id: 2, folder: 'Heart Disease Prediction Using PySpark', images: ['K nearest neighbours.jpg', 'Kmeans.jpg', 'Logistic regression.png', 'Random Forest classifer results.png', 'ROC Curve.png'], descFile: 'Discript.txt', name: '❤️ Heart Disease Prediction (PySpark)', fallback: 'PySpark heart disease prediction using KNN, Random Forest, CNN, RNN with ROC analysis.' },
+        { id: 3, folder: 'Home Automation Using Arduino', images: ['home automation.jpg'], descFile: 'Smart home discription.txt', name: '🏠 Home Automation (Arduino)', fallback: 'Arduino IoT automation with voice control and sensor integration for smart home management.' },
+        { id: 4, folder: 'PAFIast portal frontend design using Figma', images: ['S1.png', 's2.png', 'S3.png', 'S4.png', 'S5.png', 's6.png', 'S7.png', 'S8.png', 'S9.png'], descFile: 'discription.txt', name: '🎨 PAFIast Portal – Frontend Design', fallback: '9 high-fidelity Figma screens for university portal with modern UI/UX design system.' }
+    ];
+
+    async function fetchDesc(folder, file) {
+        try {
+            const res = await fetch(`List of projects/${folder}/${file}`);
+            if(res.ok) return await res.text();
+            return null;
+        } catch(e){ return null; }
+    }
+
+    async function buildProjects() {
+        const container = document.getElementById('projectsContainer');
+        container.innerHTML = '';
+        for (let idx = 0; idx < projectsMeta.length; idx++) {
+            const proj = projectsMeta[idx];
+            const descText = await fetchDesc(proj.folder, proj.descFile);
+            const finalDesc = (descText && descText.trim()) ? descText.substring(0, 600) : proj.fallback;
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.innerHTML = `
+                <div class="project-flex">
+                    <div class="project-carousel">
+                        <div class="swiper swiper-${idx}" style="overflow:hidden;">
+                            <div class="swiper-wrapper" id="swiper-${idx}"></div>
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                    <div class="project-info-side">
+                        <div class="project-name">${proj.name}</div>
+                        <div class="project-desc">${finalDesc.replace(/\n/g, '<br>')}</div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+            
+            const swiperWrapper = document.getElementById(`swiper-${idx}`);
+            if (swiperWrapper) {
+                proj.images.forEach(img => {
+                    const slide = document.createElement('div');
+                    slide.className = 'swiper-slide';
+                    const imgEl = document.createElement('img');
+                    imgEl.src = `List of projects/${proj.folder}/${img}`;
+                    imgEl.onerror = () => { imgEl.src = 'https://placehold.co/600x400/1e1a3a/A855F7?text=No+Image'; };
+                    slide.appendChild(imgEl);
+                    swiperWrapper.appendChild(slide);
+                });
+            }
+        }
+        setTimeout(() => {
+            for(let i = 0; i < projectsMeta.length; i++) {
+                new Swiper(`.swiper-${i}`, {
+                    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+                    pagination: { el: '.swiper-pagination' },
+                    loop: true,
+                    autoplay: { delay: 4000, disableOnInteraction: false }
+                });
+            }
+        }, 300);
+    }
+
+    // CERTIFICATES (without Industrial Training)
+    const certificatesData = [
+        { name: "Certificate for Mentorship (School & College)", issuer: "Women Fortune Tech", file: "Certificate for mentorship.jpg", icon: "🤝" },
+        { name: "Certificate of Appreciation — Crash Course on Python", issuer: "Merit Schooling System", file: "Certificate of Appreciation (School & College).png", icon: "🏆" },
+        { name: "Course Era Certificate — Crash Course on Python", issuer: "Course Era", file: "Course Era Certificate (Crash Course on Python).png", icon: "🐍" },
+        { name: "Entrepreneurship Specialization Certificate", issuer: "University of Maryland", file: "Entrepreneurship Specialization Certificate (Course Era).png", icon: "🚀" },
+        { name: "Internship Certificate — NovaBytes", issuer: "Novabyte Systems", file: "Internship Certificate (NovaBytes).png", icon: "📱" },
+        { name: "Internship Certificate — NRTC", issuer: "NRTC", file: "Internship Certificate (NRTC).png", icon: "🏛️" },
+        { name: "National Development Certificate — NDC", issuer: "NDC Islamabad", file: "National Development Certificate (Internship).png", icon: "🔭" }
+    ];
+
+    const certGrid = document.getElementById('certsGrid');
+    certificatesData.forEach(cert => {
+        const card = document.createElement('div');
+        card.className = 'cert-card';
+        card.onclick = () => openModal(`Certificates/${encodeURIComponent(cert.file)}`);
+        card.innerHTML = `
+            <div class="cert-icon">${cert.icon}</div>
+            <div class="cert-info">
+                <div class="cert-title">${cert.name}</div>
+                <div class="cert-issuer">${cert.issuer}</div>
+                <div class="cert-view"><i class="fas fa-eye"></i> Click to view certificate</div>
+            </div>
+        `;
+        certGrid.appendChild(card);
+    });
+
+    // Contact Form - sends email to your Gmail
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('userName').value;
+        const email = document.getElementById('userEmail').value;
+        const message = document.getElementById('userMessage').value;
+        
+        if(!name || !email || !message) {
+            formStatus.innerHTML = '<span style="color: #ff6b6b;">Please fill all fields</span>';
+            return;
+        }
+        
+        // Create mailto link
+        const subject = `Portfolio Contact from ${name}`;
+        const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+        window.location.href = `mailto:alinanawaz305@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        
+        formStatus.innerHTML = '<span style="color: #06B6D4;">✓ Opening your email client...</span>';
+        contactForm.reset();
+        setTimeout(() => { formStatus.innerHTML = ''; }, 3000);
+    });
+
+    // Fix profile picture
+    const profImg = document.getElementById('profileImg');
+    if(profImg) profImg.style.objectPosition = '50% 15%';
+
+    buildProjects();
+</script>
+</body>
+</html>

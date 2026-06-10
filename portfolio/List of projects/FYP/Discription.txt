@@ -1,0 +1,5 @@
+Our FYP is a real-time driver monitoring system built on a self-curated dataset of 15,000+ images capturing distracted driving behaviors (phone usage, drinking) and fatigue states (drowsy, yawning, head pose) across diverse lighting conditions, driver demographics, and camera angles.
+
+Novelty: The system introduces a hybrid fusion architecture combining YOLOv8 for object detection with a custom CNN+LSTM model that extracts facial landmarks (EAR, MAR) via MediaPipe—enabling simultaneous detection of both external distractions (phone, drink) and internal fatigue cues (eye closure, yawning, head tilt) in a unified pipeline. Unlike existing single-model approaches, this dual-path design achieves <50ms inference latency with temporal smoothing to eliminate false positives.
+
+Tools & Technologies: FastAPI backend, TensorFlow/Keras, YOLOv8, MediaPipe, OpenCV, WebSockets, HTML5/CSS3/JavaScript dashboard.

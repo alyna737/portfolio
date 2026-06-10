@@ -1,0 +1,2 @@
+A rule-based chatbot with a JSON knowledge base that delivers fast, offline Q&A for Python learners. Its self-learning feature automatically captures new questions and answers, saving them directly to the knowledge base without code changes.
+
